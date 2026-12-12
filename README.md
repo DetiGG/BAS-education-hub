@@ -4,7 +4,7 @@
 >- Code examples 
 >- New folders: Presentations, Contests 
 >- Lite documentation for Geoscan Simulator
->- Bugfix.
+>- Bugfix
 
 Please, for questions write: @DeTiggg (Telegram).
 ```
