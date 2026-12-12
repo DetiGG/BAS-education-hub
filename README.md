@@ -1,2 +1,6 @@
 # BAS-education-hub
-Образовательный хаб по теме БПЛА. Структурированные материалы для школ и энтузиастов: методички, примеры кода, записи уроков, ссылки на курсы, документацию и много-много других занимательных вещей. Проект создан как ответ на задачу «собрать и систематизировать знания».
+```
+Next update: first half of January 2027. Code examples, new folders: Presentations, Contests, lite documentation for Geoscan Simulator.
+```
+
+Please, for questions write: @DeTiggg (Telegram).
