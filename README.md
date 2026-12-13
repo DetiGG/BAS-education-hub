@@ -1,6 +1,12 @@
 # BAS-education-hub
-```
-Next update: first half of January 2027. Code examples, new folders: Presentations, Contests, lite documentation for Geoscan Simulator.
-```
+
+>Next update: First half of January 2027. 
+>- Code examples 
+>- New folders: Presentations, Contests 
+>- Lite documentation for Geoscan Simulator
+>- Bugfix
 
 Please, for questions write: @DeTiggg (Telegram).
+```
+@DeTiggg
+```
