@@ -1,10 +1,10 @@
 > #### ВАЖНО
 > Код, представленный в методичке и в материалах к ней, проверен и готов к копированию с целью дальнейшего использования, в случае возникновения каких-либо проблем обратитесь за помощью к специалисту.\
-> ОС: ubuntu && debian Linux.\
+> ОС: windows 10/11.\
 > Язык программирования: python 3.10.14.
 # ***Как обучить свою нейросеть на обнаружение объектов?***
 
-Здесь Вы сможете изучить порядок действий для обучения **YOLO11n** с разметкой фотографий в **Simple Annotator**. Все необходимые материалы находятся в `materials`.\
+Здесь Вы сможете изучить порядок действий для обучения **YOLO11** с разметкой фотографий в **Simple Annotator**. Все необходимые материалы находятся в `materials`.\
 Пожалуйста, используйте среду разработки **PyCharm** 2021 года и старше.\
 Вперед! Создайте собственную модель, детектирующую любой объект по Вашим фотографиям.
 
@@ -15,61 +15,53 @@
    - Создайте новый проект в среде разработки в удобной для Вас папке.
 > **Все терминальные команды вводите именно в терминале среды разработки!**
 ***
-1. ***Установка зависимостей Python и Pyenv***
-   - Откройте **терминал** и установите зависимости `python`.
-   ```bash
-   sudo apt update
-   sudo apt install -y build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev libffi-dev liblzma-dev libgl1 libglib2.0-0 
+1. ***Установка Pyenv***
+   - Откройте **PowerShell** и установите пакет **pyenv**.
+   ```powershell
+   Invoke-WebRequest -UseBasicParsing -Uri "https://raw.githubusercontent.com/pyenv-win/pyenv-win/master/pyenv-win/install-pyenv-win.ps1" -OutFile "./install-pyenv-win.ps1"; &"./install-pyenv-win.ps1"
    ```
-   - Установите пакет **pyenv**.
-   ```bash
-   sudo apt install pyenv
+   - Перезапустите **PowerShell** и проверьте установку.
+   ```powershell
+   pyenv --version # pyenv 3.1.1
    ```
-   - Если первый вариант выдаёт ошибку, то выполните:
-   ```bash
-   curl https://pyenv.run | bash
-   echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
-   echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
-   echo 'eval "$(pyenv init -)"' >> ~/.bashrc
-   source ~/.bashrc
-   ```
-   - Перезапустите **терминал** и проверьте установку.
-   ```bash
-   pyenv --version # pyenv 2.6.8
-   ```
+> **В случае возникновения ошибки, связанной с политикой выполнения на Windows, запустите PowerShell от имени администратора и введите следующую команду:**
+> ```powershell 
+> Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+>```
+> **После повторите все пункты.**
 ***
 2. ***Подготовка виртуального окружения***
    - Установите нужную версию `python`.
-   ```bash
+   ```powershell
    pyenv install 3.10.14
    ```
    - Сделайте её локальной для этого проекта.
-   ```bash
+   ```powershell
    pyenv local 3.10.14
    ```
    - Проверьте версию `python`
-   ```bash
+   ```powershell
    pyenv version # 3.10.14
-   python3 --version # 3.10.14
+   python --version # 3.10.14, иначе перезапустите
    ```
    
    - Создайте виртуальное окружение на базе нужной версии `python`.
-   ```bash
+   ```powershell
    python -m venv yolo11-env
    ```
    - Активируйте виртуальную среду.
-   ```bash
-   source yolo11-env/bin/activate
+   ```powershell
+   .\yolo11-env\Scripts\Activate.ps1
    ```
    - Установите необходимые зависимости для дальнейшей работы. Дождитесь завершения установки.
-   ```bash
+   ```powershell
    pip install --upgrade pip 
    pip install ultralytics
     ```
 ***
    > ##### ЗАМЕТКИ
-   ```bash
-    source yolo11-env/bin/activate # Активация виртуальной среды
+   ```powershell
+    .\yolo11-env\Scripts\Activate.ps1 # Активация виртуальной среды
     
     deactivate # Деактивация виртуальной среды
    ```
@@ -83,21 +75,14 @@
       
       ![img_2.png](materials/media/img_2.png)
       
-      - В появившемся окне выберите **Select existing** и укажите путь к установленному бинарному файлу python (*.../yolo11-env/bin/python*).
+      - В появившемся окне выберите **Select existing** и укажите путь к установленному бинарному файлу python (*...\yolo11-env\Scripts\python.exe*).
    
       ![img_3.png](materials/media/img_3.png)
    >    **На этом настройка среды разработки завершена!**
 ***
 4. ***Сбор и подготовка датасета***
       - Соберите изображения (формат **JPG/PNG**). Желательно иметь хотя бы **100–300 кадров** на класс.
-      >**Совет: используйте программу Free Video to JPG converter через Wine для раскадровки видео.\
-   >Или воспользуйтесь консольной утилитой ffmpeg:**
-   >```bash
-   ># Пример
-   >sudo apt install -y ffmpeg # Установка
-   >mkdir -p frames # Создаём папку для сохранения кадров 
-   >ffmpeg -i video.mp4 -vf fps=2 frames/frame_%04d.jpg   # 2 кадра в секунду
-   >```
+      >**Совет: используйте программу Free Video to JPG converter для раскадровки видео.**
    
       - Разделите на выборки: 
         - *70 – 80%* для train (**~70 - 210 штук**)
@@ -118,12 +103,12 @@
 5. ***Создание конфигурационного файла***
    - В корне проекта создайте файл __data.yaml__ и вставьте в него следующую конфигурацию:
     ```yaml
-    path: /полный/путь/к/dataset # Замените на свой путь к папке dataset
+    path: C:/полный/путь/к/dataset # Замените на свой путь к папке dataset
     train: images/train
     val: images/val
     test: images/test
    
-    nc: 1
+    nc: 1 # Укажите количество различных классов
     names:
       0: NAME_OF_OBJECT # Имя класса детектируемого объекта и его айди
       1: ... # Может быть несколько
@@ -142,26 +127,31 @@
    - Блок настроек в коде
    ```python
    # --- НАСТРОЙКИ ---
-   IMAGE_FOLDER = './images/test'  # Папка с фото
-   OUTPUT_FOLDER = './labels/test'  # Папка для txt файлов с разметкой
+   IMAGE_FOLDER = 'C:/полный/путь/к/проекту/dataset/images/test'  # Папка с фото
+   OUTPUT_FOLDER = 'C:/полный/путь/к/проекту/dataset/labels/test'  # Папка для txt файлов с разметкой
    CLASS_ID = 0  # ID класса
    # ------------------
    ```
    
    - Для всего датасета __(train, val и test)__ проведите разметку фотографий, выделяя нужный объект прямоугольником.
-   > __После обработки всех фотографий из папки поменяйте путь к следующей папке в настройках.__
+   > __После обработки всех фотографий из папки поменяйте путь к следующей папке в настройках. Если у Вас несколько классов, то не забывайте размечивать все.__
 ***
 7. ***Запуск обучения***
-   - Если у вас видеокарта от Nvidia, проверьте наличие драйверов:
-   ```bash
-   nvidia-smi
-   ```
    - Создайте файл ***training.py*** в корне проекта со следующим содержимым, после запустите:
    ```python
    from ultralytics import YOLO
 
    # Загружаем предобученную модель YOLO11n
    model = YOLO("yolo11n.pt")
+   
+   """
+   Также доступны и другие модели:
+      n - 39,5 % · 1,5 мс
+      s - 47,0 % · 2,5 мс
+      m - 51,5 % · 4,7 мс
+      l - 53,4 % · 6,2 мс
+      x - 54,7 % · 11,3 мс
+   """
    
    # Обучаем
    results = model.train(
@@ -228,4 +218,3 @@
 `@DeTiggg`
 
 **2026г.**
-   
