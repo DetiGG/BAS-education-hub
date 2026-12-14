@@ -16,9 +16,12 @@
 > **Все терминальные команды вводите именно в терминале среды разработки!**
 ***
 1. ***Установка Pyenv***
-   - Откройте **PowerShell** и установите пакет **pyenv**.
+   - Откройте **PowerShell** в обычном режиме и установите пакет **pyenv**.
    ```powershell
-   Invoke-WebRequest -UseBasicParsing -Uri "https://raw.githubusercontent.com/pyenv-win/pyenv-win/master/pyenv-win/install-pyenv-win.ps1" -OutFile "./install-pyenv-win.ps1"; &"./install-pyenv-win.ps1"
+   cd $env:USERPROFILE
+   Invoke-WebRequest -UseBasicParsing -Uri "https://raw.githubusercontent.com/pyenv-win/pyenv-win/master/pyenv-win/install-pyenv-win.ps1" -OutFile "./install-pyenv-win.ps1"
+   Unblock-File .\install-pyenv-win.ps1
+   &"./install-pyenv-win.ps1"
    ```
    - Перезапустите **PowerShell** и проверьте установку.
    ```powershell
@@ -28,7 +31,7 @@
 > ```powershell 
 > Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 >```
-> **После повторите все пункты.**
+> **После перезапустите PowerShell в обчыном режиме и повторите все пункты.**
 ***
 2. ***Подготовка виртуального окружения***
    - Установите нужную версию `python`.
