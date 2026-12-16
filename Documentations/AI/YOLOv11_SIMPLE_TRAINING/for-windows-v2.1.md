@@ -39,6 +39,10 @@
    ```powershell
    Set-Content "$env:USERPROFILE\.pyenv\.version" "3.1.1"
    ```
+   - Измените политику выполнения скриптов.
+   ```powershell
+   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+   ```
    - Перезапустите **PowerShell** и проверьте установку.
    ```powershell
    pyenv --version # pyenv 3.1.1
