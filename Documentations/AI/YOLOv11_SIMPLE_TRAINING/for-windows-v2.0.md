@@ -16,19 +16,25 @@
 > **Все терминальные команды вводите именно в терминале среды разработки!**
 ***
 1. ***Установка Pyenv***
-   - Откройте **PowerShell** и установите пакет **pyenv**.
+   - Установите пакет **pyenv** с официального репозитория GitHub в папку **Загрузки**. https://github.com/pyenv-win/pyenv-win/archive/refs/heads/master.zip
+   - Запустите PowerShell и введите следующие команды для установки пакета:
    ```powershell
-   Invoke-WebRequest -UseBasicParsing -Uri "https://raw.githubusercontent.com/pyenv-win/pyenv-win/master/pyenv-win/install-pyenv-win.ps1" -OutFile "./install-pyenv-win.ps1"; &"./install-pyenv-win.ps1"
+   cd $env:USERPROFILE
+   Unblock-File "$env:USERPROFILE\Downloads\master.zip"
+   New-Item -ItemType Directory -Force "$env:USERPROFILE\.pyenv"
+   Expand-Archive -Path "$env:USERPROFILE\Downloads\master.zip" -DestinationPath "$env:USERPROFILE\.pyenv"
+   ```
+   - Установите переменные окружения.
+   ```powershell
+   [Environment]::SetEnvironmentVariable('PYENV', "$env:USERPROFILE\.pyenv\pyenv-win\", 'User')
+   [Environment]::SetEnvironmentVariable('PYENV_HOME', "$env:USERPROFILE\.pyenv\pyenv-win\", 'User')
+   $p = [Environment]::GetEnvironmentVariable('Path', 'User')
+   [Environment]::SetEnvironmentVariable('Path', "$env:USERPROFILE\.pyenv\pyenv-win\bin;$env:USERPROFILE\.pyenv\pyenv-win\shims;$p", 'User')
    ```
    - Перезапустите **PowerShell** и проверьте установку.
    ```powershell
    pyenv --version # pyenv 3.1.1
    ```
-> **В случае возникновения ошибки, связанной с политикой выполнения на Windows, запустите PowerShell от имени администратора и введите следующую команду:**
-> ```powershell 
-> Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
->```
-> **После повторите все пункты.**
 ***
 2. ***Подготовка виртуального окружения***
    - Установите нужную версию `python`.
