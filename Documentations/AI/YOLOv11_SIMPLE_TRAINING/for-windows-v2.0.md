@@ -1,5 +1,5 @@
 > #### ВАЖНО
-> Код, представленный в методичке и в материалах к ней, проверен и готов к копированию с целью дальнейшего использования, в случае возникновения каких-либо проблем обратитесь за помощью к специалисту.\
+> Код, представленный в методичке и в материалах к ней, проверен и готов к копированию с целью дальнейшего использования, в случае возникновения каких-либо проблем напишите @DeTiggg (Telegram).\
 > ОС: windows 10/11.\
 > Язык программирования: python 3.10.14.
 # ***Как обучить свою нейросеть на обнаружение объектов?***
@@ -19,9 +19,14 @@
    - Запустите **PowerShell** и введите следующие команды для установки пакета:
    ```powershell
    cd $env:USERPROFILE
-   Unblock-File "$env:USERPROFILE\Downloads\master.zip"
+   Unblock-File "$env:USERPROFILE\Downloads\pyenv-win-master.zip"
    New-Item -ItemType Directory -Force "$env:USERPROFILE\.pyenv"
-   Expand-Archive -Path "$env:USERPROFILE\Downloads\master.zip" -DestinationPath "$env:USERPROFILE\.pyenv"
+   Expand-Archive -Path "$env:USERPROFILE\Downloads\pyenv-win-master.zip" -DestinationPath "$env:USERPROFILE\.pyenv"
+   ```
+   - Поменяйте структуру папок.
+   ```powershell
+   Move-Item "$env:USERPROFILE\.pyenv\pyenv-win-master\pyenv-win" "$env:USERPROFILE\.pyenv\" -Force
+   Remove-Item "$env:USERPROFILE\.pyenv\pyenv-win-master" -Recurse -Force
    ```
    - Установите переменные окружения.
    ```powershell
@@ -30,9 +35,14 @@
    $p = [Environment]::GetEnvironmentVariable('Path', 'User')
    [Environment]::SetEnvironmentVariable('Path', "$env:USERPROFILE\.pyenv\pyenv-win\bin;$env:USERPROFILE\.pyenv\pyenv-win\shims;$p", 'User')
    ```
+   - Добавьте файл с версией.
+   ```powershell
+   Set-Content "$env:USERPROFILE\.pyenv\.version" "3.1.1"
+   ```
    - Перезапустите **PowerShell** и проверьте установку.
    ```powershell
    pyenv --version # pyenv 3.1.1
+   pyenv install -l # много строчек
    ```
 > **Все последующие терминальные команды вводите именно в терминале среды разработки созданного проекта!**
 ***
@@ -55,22 +65,25 @@
    ```powershell
    python -m venv yolo11-env
    ```
-   - Активируйте виртуальную среду.
-   ```powershell
-   .\yolo11-env\Scripts\Activate.ps1
-   ```
    - Установите необходимые зависимости для дальнейшей работы. Дождитесь завершения установки.
    ```powershell
    pip install --upgrade pip 
    pip install ultralytics
     ```
 ***
-   > ##### ЗАМЕТКИ
-   ```powershell
-    .\yolo11-env\Scripts\Activate.ps1 # Активация виртуальной среды
+   > ##### РУЧНОЕ УПРАВЛЕНИЕ ВИРТУАЛЬНЫМ ОКРУЖЕНИЕМ.
+   ```cmd
+    # Активация
+    .\yolo11-env\Scripts\Activate.ps1 # PowerShell
+    .\yolo11-env\Scripts\Activate.ps1 # cmd
     
-    deactivate # Деактивация виртуальной среды
+    # Деактивация
+    deactivate 
    ```
+- Вернитесь к этому пункту **только в том случае**, если после шага **3** в терминале PyCharm в начале пригласительной строчки у Вас не появился префикс. Пример:
+```cmd
+(yolo11-env) PS C:\Users\Админ\...>
+```
 
 ***
 3. ***Выбор интерпретатора***
